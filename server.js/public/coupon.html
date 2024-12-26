@@ -1,0 +1,124 @@
+<link rel="stylesheet" type="text/css" href="coupon.css">
+<div class="container">
+    <header class="header">
+        <h1 id="title" class="text-center">Coupon Form</h1>
+    </header>
+
+    <form id="survey-form">
+        <div class="form-group">
+            <label id="name-label" for="name">
+                <p>Name</p>
+            </label>
+            <input type="text" name="name" id="name" class="form-control" placeholder="Enter your name" />
+            <div id="name-error" class="error-message"></div>
+        </div>
+        
+        <div class="form-group">
+            <label id="email-label" for="email">
+                <p>Email</p>
+            </label>
+            <input type="email" name="email" id="email" class="form-control" placeholder="Enter your Email" />
+            <div id="email-error" class="error-message"></div>
+        </div>
+
+        <div class="form-group">
+            <p>
+                Why do you enjoy about our website?<br>
+            </p>
+            <select id="flight" name="mostLike" class="form-control" required>
+                <option disabled selected value>Select from one of the options</option>
+                <option value="It's UI">It's UI</option>
+                <option value="It is easy To navigate">It is easy To navigate</option>
+                <option value="Great for buying tickets">Great for buying tickets</option>
+                <option value="Multiple payment methods">Multiple payment methods</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>
+                <input name="tnc" value="tncchecked" type="checkbox" class="input-checkbox" />
+                I have read and accept all Terms and Conditions 
+            </label>
+            <div id="tnc-error" class="error-message"></div>
+        </div>
+
+        <button type="button" class="submit-button" id="getCouponButton">Get Coupon</button>
+    </form>
+</div>
+
+<style>
+    .error-message {
+        color: red;
+        font-size: 12px;
+        margin-top: 5px;
+    }
+</style>
+
+<script>
+// Helper function to check if email is valid
+function isEmailValid(email) {
+    return email.includes('@');
+}
+
+// Function to validate form fields when the "Get Coupon" button is clicked
+function validateForm() {
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const tncChecked = document.querySelector("input[name='tnc']:checked");
+
+    let valid = true;
+
+    // Validate Name (only show error if it's empty)
+    if (!name.trim()) {
+        document.getElementById("name-error").textContent = "Name is required.";
+        valid = false;
+    } else {
+        document.getElementById("name-error").textContent = "";
+    }
+
+    // Validate Email (only show error if it's invalid)
+    if (!isEmailValid(email)) {
+        document.getElementById("email-error").textContent = "Please enter a valid email address.";
+        valid = false;
+    } else {
+        document.getElementById("email-error").textContent = "";
+    }
+
+    // Validate Terms and Conditions (only show error if unchecked)
+    if (!tncChecked) {
+        document.getElementById("tnc-error").textContent = "You must accept the Terms and Conditions.";
+        valid = false;
+    } else {
+        document.getElementById("tnc-error").textContent = "";
+    }
+
+    return valid;
+}
+
+// Handle Get Coupon button click
+document.getElementById("getCouponButton").addEventListener("click", function() {
+    // Only show errors when the button is clicked and form is invalid
+    if (!validateForm()) {
+        // Do not submit or redirect, let the user fix the form
+        console.log("Form is invalid");
+    } else {
+        // Redirect to the scratchcard page after successful validation
+        window.location.href = '/scratchcard'; 
+        const name = document.getElementById("name").value;
+        const email = document.getElementById("email").value;
+        const mostLiked = document.getElementById("flight").value;
+
+        // Prepare the data to send
+        const formData = new URLSearchParams();
+        formData.append('name', name);
+        formData.append('email', email);
+        formData.append('mostLike', mostLiked);
+
+        // Send the data to the server via POST request
+        fetch('/coupon', {
+            method: 'POST',
+            body: formData
+        })
+    }
+});
+</script>

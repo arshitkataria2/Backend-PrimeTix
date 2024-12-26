@@ -1,0 +1,77 @@
+<link rel="stylesheet" type="text/css" href="survey.css">
+<div class="container">
+    <header class="header">
+        <h1 id="title" class="text-center">Genre Selector</h1>
+    </header>
+
+    <form id="survey-form" action="/submit-genre" method="POST" onsubmit="updateSelectedOption()">
+        <div class="form-group">
+            <label id="name-label" for="name">
+                <p>Name</p>
+            </label>
+            <input type="text" name="name" id="name" class="form-control" placeholder="Enter your name" required />
+        </div>
+        <div class="form-group">
+            <label id="email-label" for="email">
+                <p>Email</p>
+            </label>
+            <input type="email" name="email" id="email" class="form-control" placeholder="Enter your Email" required />
+        </div>
+
+        <div id="flex-input">
+
+            <div class="form-group" id="age">
+                <label id="number-label" for="number">
+                    <p>Age</p>
+                </label>
+                <input type="number" name="age" id="number" min="18" max="99" class="form-control" placeholder="Age" />
+            </div>
+            <div class="form-group" id="sex">
+                <label>
+                    <p>Gender</p>
+                </label>
+                <select id="dropdown" name="gender" class="form-control" required>
+                    <option disabled selected value>Select</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="PNTS">Prefer not to say</option>
+                </select>
+            </div>
+
+        </div>
+
+        <hr id="divider">
+        <h2>Questions</h2>
+        <hr id="divider">
+
+        <div class="form-group">
+            <p>
+                Select your favourite movie genre<br>
+            </p>
+            <select id="option" name="mostLike" class="form-control" required>
+                <option disabled selected value>Select from one of the options</option>
+                <option value="Horror">Horror</option>
+                <option value="Comedy">Comedy</option>
+                <option value="Adventure">Adventure</option>
+                <option value="Romantic">Romantic</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>
+                <input name="tnc" value="tncchecked" type="checkbox" class="input-checkbox" required />
+                I have read and accept all Terms and Conditions </label>
+        </div>
+        <button type="submit" id="submit" class="submit-button">
+            Submit
+        </button>
+    </form>
+</div>
+
+<script>
+    function updateSelectedOption() {
+        const selectElement = document.getElementById('option');
+        const selectedOption = selectElement.options[selectElement.selectedIndex];
+        selectElement.value = selectedOption.textContent;  
+    }
+</script>

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Maker</title>
+    <link rel="stylesheet" type="text/css" href="profilemaker.css"> <!-- Form Styles -->
+    <style>
+        /* Profile Card Styles */
+        body, html {
+            height: 100%;
+            margin: 0;
+        }
+        body {
+            background: #daa000;
+            font-family: 'Montserrat', sans-serif;
+        }
+        .wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding-top: 5%;
+            padding-left: 0px;
+        }
+        .user-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-color: #14bc7c;
+            border-radius: 10px;
+            padding: 40px;
+            width: 650px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 2px 20px -5px rgba(0, 0, 0, 0.5);
+            box-shadow: 0px 0px 70px cyan;
+        }
+
+        .user-card:before {
+            content: '';
+            position: absolute;
+            height: 300%;
+            width: 173px;
+            background: gainsboro;
+            top: -60px;
+            left: -125px;
+            z-index: 0;
+            transform: rotate(17deg);
+        }
+
+        .user-card-img {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 3;
+        }
+
+        .user-card-img img {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .user-card-info {
+            text-align: center;
+        }
+
+        .user-card-info h2 {
+            font-size: 24px;
+            margin: 0;
+            margin-bottom: 10px;
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 3px;
+        }
+
+        .user-card-info p {
+            font-size: 14px;
+            margin-bottom: 2px;
+        }
+
+        .user-card-info p span {
+            font-weight: 700;
+            margin-right: 10px;
+        }
+
+        @media only screen and (min-width: 768px) {
+            .user-card {
+                flex-direction: row;
+                align-items: flex-start;
+            }
+
+            .user-card-img {
+                margin-right: 20px;
+                margin-bottom: 0;
+            }
+
+            .user-card-info {
+                text-align: left;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .wrapper {
+                padding-top: 3%;
+            }
+            .user-card:before {
+                width: 300%;
+                height: 200px;
+                transform: rotate(0);
+            }
+            .user-card-info h2 {
+                margin-top: 25px;
+                font-size: 35px;
+            }
+            .user-card-info p span {
+                display: block;
+                margin-bottom: 15px;
+                font-size: 18px;
+            }
+        }
+
+        /* Hide profile by default */
+        #profile-wrapper {
+            display: none;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 id="title" class="text-center">Profile Maker</h1>
+        </header>
+
+        <!-- Form to collect profile data -->
+        <form id="survey-form" action="/profilemaker" method="POST" onsubmit="generateProfile(event)">
+            <div class="form-group">
+                <label id="name-label" for="name">
+                    <p>Name</p>
+                </label>
+                <input type="text" name="name" id="name" class="form-control" placeholder="Enter your name" required />
+            </div>
+            <div class="form-group">
+                <label id="email-label" for="email">
+                    <p>Email</p>
+                </label>
+                <input type="email" name="email" id="email" class="form-control" placeholder="Enter your Email" required />
+            </div>
+
+            <div id="flex-input">
+                <div class="form-group" id="age">
+                    <label id="number-label" for="number">
+                        <p>Age</p>
+                    </label>
+                    <input type="number" name="age" id="number" min="18" max="99" class="form-control" placeholder="Age" />
+                </div>
+                <div class="form-group" id="sex">
+                    <label>
+                        <p>Gender</p>
+                    </label>
+                    <select id="dropdown" name="gender" class="form-control" required>
+                        <option disabled selected value>Select</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="PNTS">Prefer not to say</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label id="location-label" for="location">
+                    <p>Location</p>
+                </label>
+                <input type="text" name="location" id="location" class="form-control" placeholder="Enter your Location" />
+            </div>
+
+            <div class="form-group">
+                <p>Select your favourite Genre</p>
+                <select id="option" name="mostLike" class="form-control" required>
+                    <option disabled selected value>Select from one of the options</option>
+                    <option value="Horror">Horror</option>
+                    <option value="Comedy">Comedy</option>
+                    <option value="Adventure">Adventure</option>
+                    <option value="Romantic">Romantic</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label id="about-label" for="about">
+                    <p>About Yourself</p>
+                </label>
+                <input type="text" name="about" id="about" class="form-control" placeholder="Enter about yourself" />
+            </div>
+            <div class="form-group">
+                <label>
+                    <input name="tnc" value="tncchecked" type="checkbox" class="input-checkbox" required />
+                    I have read and accept all Terms and Conditions
+                </label>
+            </div>
+            <button type="submit" id="submit" class="submit-button">
+                Submit
+            </button>
+        </form>
+    </div>
+
+    <!-- Profile Display Section -->
+    <div id="profile-wrapper">
+        <div class="wrapper">
+            <div class="user-card">
+                <div class="user-card-img">
+                    <img src="profile-icon.jpg" alt="Profile Image">
+                </div>
+                <div class="user-card-info">
+                    <h2 id="profile-name"></h2>
+                    <p><span>Email:</span> <span id="profile-email"></span></p>
+                    <p><span>Age:</span> <span id="profile-age"></span></p>
+                    <p><span>Gender:</span> <span id="profile-gender"></span></p>
+                    <p><span>Location:</span> <span id="profile-location"></span></p>
+                    <p><span>Favorite Genre:</span> <span id="profile-genre"></span></p>
+                    <p><span>About Me:</span> <span id="profile-about"></span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+      function generateProfile(event) {
+    event.preventDefault(); // Prevent form submission
+
+    const formData = new FormData(document.getElementById('survey-form'));
+    const formObject = {};
+
+    formData.forEach((value, key) => {
+        formObject[key] = value;
+    });
+    const formUrlEncoded = new URLSearchParams(formObject).toString();
+
+// Send form data to the server using fetch
+fetch('/profilemaker', {
+    method: 'POST',
+    headers: {
+        'Content-Type': 'application/x-www-form-urlencoded', // URL-encoded form data
+    },
+    body: formUrlEncoded // Send the form data as URL-encoded
+})
+.then(response => response.json())  // Assuming the server responds with the same data
+.then(data => {
+    // Update the profile with the server's response
+    document.getElementById('profile-name').textContent = data.name || "Not provided";
+    document.getElementById('profile-email').textContent = data.email || "Not provided";
+    document.getElementById('profile-age').textContent = data.age || "Not provided";
+    document.getElementById('profile-gender').textContent = data.gender || "Not specified";
+    document.getElementById('profile-location').textContent = data.location || "Not provided";
+    document.getElementById('profile-genre').textContent = data.mostLike || "Not selected";
+    document.getElementById('profile-about').textContent = data.about || "Not provided";
+
+    // Show the profile section and hide the form
+    document.getElementById('survey-form').style.display = 'none';
+    document.getElementById('profile-wrapper').style.display = 'block';
+    document.getElementById('title').style.display = 'none';
+    document.body.style.overflow = 'hidden';
+})
+    // Simulate server response with the form data for now
+    setTimeout(() => {
+        // Assuming the server responds with the same data, update the profile
+        document.getElementById('profile-name').textContent = formObject.name;
+        document.getElementById('profile-email').textContent = formObject.email;
+        document.getElementById('profile-age').textContent = formObject.age;
+        document.getElementById('profile-gender').textContent = formObject.gender;
+        document.getElementById('profile-location').textContent = formObject.location;
+        document.getElementById('profile-genre').textContent = formObject.mostLike;
+        document.getElementById('profile-about').textContent = formObject.about;
+
+        // Show the profile section and hide the form
+        document.getElementById('survey-form').style.display = 'none';
+        document.getElementById('profile-wrapper').style.display = 'block';
+        document.getElementById('title').style.display = 'none';
+        document.body.style.overflow = 'hidden';
+    }, 100); // Simulate delay
+        }
+    </script>
+</body>
+</html>

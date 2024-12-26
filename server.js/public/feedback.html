@@ -1,0 +1,81 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css" />
+<link rel="stylesheet" type="text/css" href="feedback.css">  
+<div id="panel" class="panel-container">
+  <strong>How was your experience?</strong>
+  <div class="ratings-container">
+    <div class="rating">
+      <i class="fa-solid fa-face-sad-tear"></i>
+      <small>Unhappy</small>
+    </div>
+
+    <div class="rating active">
+      <i class="fa-solid fa-face-meh"></i>
+      <small>Neutral</small>
+    </div>
+
+    <div class="rating">
+      <i class="fa-solid fa-face-grin-beam"></i>
+      <small>Satisfied</small>
+    </div>
+  </div>
+  <button class="btn" id="send">Send Review</button>
+</div>
+<script>
+   const ratings = document.querySelectorAll(".rating");
+const ratingsContainer = document.querySelector(".ratings-container");
+const sendBtn = document.querySelector("#send");
+const panel = document.querySelector("#panel");
+let selectedRating = null; // No default rating selected
+
+// Handle rating selection
+ratingsContainer.addEventListener("click", (e) => {
+  removeActive();
+  if (e.target.parentNode.classList.contains("rating")) {
+    e.target.parentNode.classList.add("active");
+    selectedRating = e.target.parentNode.querySelector("small").innerText;
+  }
+});
+
+// Send feedback to the server
+sendBtn.addEventListener("click", async () => {
+  if (!selectedRating) {
+    panel.innerHTML = `<p>Please select a rating before submitting feedback.</p>`;
+    return; // Exit if no rating is selected
+  }
+
+  try {
+    const response = await fetch("/submit-feedback", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ feedback: selectedRating }),
+    });
+
+    if (response.ok) {
+      const data = await response.json();
+      panel.innerHTML = `
+        <i class="fas fa-heart"></i>
+        <strong>Thank You!</strong>
+        <br> 
+        <strong>Feedback: ${data.feedback}</strong>
+        <p>We'll use your feedback to improve our customer support</p>
+      `;
+
+      // Redirect to login page after 3 seconds
+      setTimeout(() => {
+        window.location.href = "/";
+      }, 3000);
+    } else {
+      panel.innerHTML = `<p>There was an error submitting your feedback. Please try again later.</p>`;
+    }
+  } catch (error) {
+    panel.innerHTML = `<p>Unable to submit feedback: ${error.message}</p>`;
+  }
+});
+
+// Remove active class from all ratings
+function removeActive() {
+  ratings.forEach((rating) => rating.classList.remove("active"));
+}
+
+
+</script>
