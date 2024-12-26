@@ -39,11 +39,9 @@ To deploy this server run this command on server
 
 
 ## 🚀 TEAM
- Arshit Kataria - 2310991793
 
- Arjun Singla - 2310991787
-
- Arshdeep Singh - 2310991792
- 
- Athrv Mahajan - 2310990138
+- [Arshit Kataria (2310991793)](https://github.com/arshitkataria2)
+- [Arjun Singla (2310991787)](https://github.com/arsingla) 
+- [Arshdeep Singh (230991792)](https://github.com/arshdeep4450)
+- [Athrv Mahajan (2310990138)](https://github.com/aivar-14)
 
