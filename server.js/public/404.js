@@ -1,5 +1,5 @@
 const BLACKLISTED_KEY_CODES = [38,40,37,39,18,20,17,16,9,27,144];
-//List of commands
+
 const COMMANDS = {
     "help":
         'The page you want to visit does not exist, or it may have been deleted, or the wrong address was entered. To see the commands, enter the word <span class=\"red\"> commands</span>',
@@ -32,28 +32,27 @@ const app = () => {
     document.addEventListener("keydown", backSpace);
 };
 
-//When the user click the 'Enter' key
+
 const execute = function executeCommand(input) {
     let output;
 
     if (input.length === 0) {
         return;
     }
-    //If what the user entered is not in the command list
+  
     if (!COMMANDS.hasOwnProperty(input)) {
         output = `<p>The command entered is not correct</p>`;
     }
-    //If user enter the word cls
+
     else if (input === "cls") {
         terminalOutput.innerHTML = "";
         return;
     }
-    //If the user enters one of the words 'exit' and 'close'
+ 
     else if (input === "close" || input === "exit") {
-        document.location.href = "http://localhost:8080" // The link that the user enters after sending the exit
         return;
     }
-    //If the user enters the word report
+ 
     else if (input === "report") {
         terminalOutput.innerHTML = `${
             terminalOutput.innerHTML
@@ -61,7 +60,7 @@ const execute = function executeCommand(input) {
 
         return;
     }
-    //Otherwise, the text of the command will be displayed as output
+  
     else {
         output = COMMANDS[input];
     }
@@ -72,7 +71,7 @@ const execute = function executeCommand(input) {
     Terminal.scrollTop = terminalOutput.scrollHeight;
 };
 let str = '';
-//when user click any key
+
 const key = function keyEvent(event) {
     let currentKey = event.key;
     Keyboard.focus();
@@ -100,9 +99,9 @@ const key = function keyEvent(event) {
         userInput.innerHTML = str;
     }
 }
-//when user click 'BackSpace' key
+
 const backSpace = function backSpace(e){
-    //if user click backspace
+
     if (e.keyCode === 8) {
         userInput.innerHTML = userInput.innerHTML.slice(
             0,
@@ -114,7 +113,7 @@ const backSpace = function backSpace(e){
         );
     }
 }
-//When the user clicks on a control buttons
+
 const BTNS = function MenuBTN(t) {
     switch (t) {
         case "max":

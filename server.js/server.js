@@ -3,14 +3,43 @@ let fs = require('fs');
 let path = require('path');
 let url = require('url');
 
+
 let server = http.createServer((req, res) => {
     let parsedUrl = url.parse(req.url, true);
     let filePath = '.' + parsedUrl.pathname;
 
     
-    if (filePath == './') {
+    if (parsedUrl.pathname === '/' && req.method === 'GET') {
         filePath = './public/login.html';
-    } else if (filePath === './survey' && req.method === 'GET') {
+    }
+    else if (parsedUrl.pathname === '/login' && req.method === 'GET') {
+        filePath = './public/login.html';
+    }
+    else if (parsedUrl.pathname === '/movie1.html' && req.method === 'GET') {
+        filePath = './public/movie1.html';
+    }
+    else if (parsedUrl.pathname === '/movie2.html' && req.method === 'GET') {
+        filePath = './public/movie2.html';
+    }
+    else if (parsedUrl.pathname === '/movie3.html' && req.method === 'GET') {
+        filePath = './public/movie3.html';
+    }
+    else if (parsedUrl.pathname === '/movie4.html' && req.method === 'GET') {
+        filePath = './public/movie4.html';
+    }
+    else if (parsedUrl.pathname === '/movie5.html' && req.method === 'GET') {
+        filePath = './public/movie5.html';
+    }
+    else if (parsedUrl.pathname === '/booking.html' && req.method === 'GET') {
+        filePath = './public/booking_seats.html';
+    }
+    else if (parsedUrl.pathname === '/home' && req.method === 'GET') {
+        filePath = './public/index.html';
+    }
+    else if (parsedUrl.pathname === '/signup' && req.method === 'GET') {
+        filePath = './public/signup.html';
+    }    
+    else if (filePath === './survey' && req.method === 'GET') {
         filePath = './public/survey.html';
     }
     else if (filePath === './genre' && req.method === 'GET') {
@@ -39,6 +68,7 @@ let server = http.createServer((req, res) => {
     else {
         filePath = './public' + parsedUrl.pathname;
     }
+    
     
 
     let extname = path.extname(filePath);
@@ -149,12 +179,12 @@ let server = http.createServer((req, res) => {
                 const name = formData.get('name');
                 const email = formData.get('email');
 
-                console.log(`Profile Made: Name: ${name}, Email: ${email}`);  // Check if data is parsed correctly
+                console.log(`Profile Made: Name: ${name}, Email: ${email}`);  
 
                 res.writeHead(200, { 'Content-Type': 'text/plain' });
                 res.end('Profile created successfully');
             } catch (error) {
-                console.error('Error parsing data:', error);  // Log any error
+                console.error('Error parsing data:', error);  
                 res.writeHead(500, { 'Content-Type': 'text/plain' });
                 res.end('Error processing the form');
             }
@@ -166,7 +196,7 @@ let server = http.createServer((req, res) => {
     });
 
     req.on('error', (err) => {
-        console.error('Request error:', err);  // Log any request error
+        console.error('Request error:', err);  
         res.writeHead(500, { 'Content-Type': 'text/plain' });
         res.end('Server error');
     });

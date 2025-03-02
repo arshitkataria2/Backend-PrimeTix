@@ -1,4 +1,3 @@
-// Create floating particles
 function createParticles() {
     const container = document.getElementById('particles');
     const particleCount = 50;
@@ -15,22 +14,21 @@ function createParticles() {
     }
 }
 
-// Validate password length
 function validatePassword() {
     const password = document.getElementById('password');
     const passwordError = document.getElementById('passwordError');
 
-    // Reset error messages
+
     passwordError.style.display = 'none';
 
-    // Check password length
+
     if (password.value.length < 6) {
         passwordError.textContent = 'Password must be at least 6 characters';
         passwordError.style.display = 'block';
     }
 }
 
-// Add mouse move effect for gradient spheres
+
 document.addEventListener('mousemove', (e) => {
     const spheres = document.querySelectorAll('.gradient-sphere');
     const x = e.clientX / window.innerWidth;
@@ -45,16 +43,13 @@ document.addEventListener('mousemove', (e) => {
     });
 });
 
-// Add smooth reveal animation for form elements (if any)
 document.addEventListener('DOMContentLoaded', () => {
-    // Initialize particles
+
     createParticles();
 
-    // Validate password when it changes
     document.getElementById('password').addEventListener('input', validatePassword);
 });
 
-// Add ripple effect to buttons
 document.querySelectorAll('.submit-button, .social-button').forEach(button => {
     button.addEventListener('click', function(e) {
         const rect = this.getBoundingClientRect();

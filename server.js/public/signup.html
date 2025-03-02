@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signup</title>
+    <script src="app3.js" defer></script>
+    <link rel="stylesheet" type="text/css" href="style2.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .message {
+            display: none;
+            padding: 10px;
+            margin-top: 20px;
+            border-radius: 5px;
+            text-align: center;
+        }
+        .message.success {
+            background-color: #4CAF50;
+            color: white;
+        }
+        .message.error {
+            background-color: #f44336;
+            color: white;
+        }
+        .error-message {
+            color: #f44336;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="animated-background">
+        <div class="gradient-sphere sphere-1"></div>
+        <div class="gradient-sphere sphere-2"></div>
+        <div class="gradient-sphere sphere-3"></div>
+        <div class="particles" id="particles"></div>
+    </div>
+
+    <div class="login-container">
+        <div class="login-header">
+            <h1>Sign Up</h1>
+            <p>Create an account</p>
+        </div>
+
+        <form id="signup-form" onsubmit="return handleSignup(event)">
+            <div class="form-group">
+                <input 
+                    type="email" 
+                    class="form-input" 
+                    id="signupEmail" 
+                    name="email" 
+                    placeholder="Email address" 
+                    required
+                >
+                <i class="input-icon fas fa-envelope"></i>
+                <span class="error-message" id="signupEmailError"></span>
+            </div>
+
+            <div class="form-group">
+                <input 
+                    type="password" 
+                    class="form-input" 
+                    id="signupPassword" 
+                    name="password" 
+                    placeholder="Password" 
+                    required
+                >
+                <i class="input-icon fas fa-lock"></i>
+                <span class="error-message" id="signupPasswordError"></span>
+            </div>
+
+            <button type="submit" class="submit-button">Sign Up</button>
+        </form>
+
+        <!-- On-screen message divs -->
+        <div id="successMessage" class="message success"></div>
+        <div id="errorMessage" class="message error"></div>
+    </div>
+
+</body>
+</html>

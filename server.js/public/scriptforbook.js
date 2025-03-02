@@ -37,7 +37,7 @@ function confirmBooking() {
    
     setTimeout(function () {
         modal.style.display = 'none';
-        window.location.href = 'file:///C:/Users/arshit/OneDrive/Desktop/PRIMETIX/PRIMETIX/index.html'; 
+        window.location.href = '/'; 
     }, 3000); 
 }
 

@@ -109,12 +109,12 @@ const init = () => {
     img.src = "https://img.icons8.com/?size=512&id=12191&format=png";
 };
 
-// Initially mouse X and mouse Y positions are 0
+
 let mouseX = 0;
 let mouseY = 0;
 let isDragged = false;
 
-// Events for touch and mouse
+
 let events = {
     mouse: {
         down: "mousedown",
@@ -130,10 +130,10 @@ let events = {
 
 let deviceType = "";
 
-// Detect touch device
+
 const isTouchDevice = () => {
     try {
-        // We try to create TouchEvent. It would fail for desktops and throw an error.
+      
         document.createEvent("TouchEvent");
         deviceType = "touch";
         return true;
@@ -143,26 +143,25 @@ const isTouchDevice = () => {
     }
 };
 
-// Get left and top of canvas
+
 let rectLeft = canvas.getBoundingClientRect().left;
 let rectTop = canvas.getBoundingClientRect().top;
 
-// Exact x and y position of mouse/touch
+
 const getXY = (e) => {
     mouseX = (!isTouchDevice() ? e.pageX : e.touches[0].pageX) - rectLeft;
     mouseY = (!isTouchDevice() ? e.pageY : e.touches[0].pageY) - rectTop;
 };
 
 isTouchDevice();
-// Start Scratch
+
 canvas.addEventListener(events[deviceType].down, (event) => {
     isDragged = true;
-    // Get x and y position
+  
     getXY(event);
     scratch(mouseX, mouseY);
 });
 
-// Mousemove/touchmove
 canvas.addEventListener(events[deviceType].move, (event) => {
     if (!isTouchDevice()) {
         event.preventDefault();
@@ -173,21 +172,21 @@ canvas.addEventListener(events[deviceType].move, (event) => {
     }
 });
 
-// Stop drawing
+
 canvas.addEventListener(events[deviceType].up, () => {
     isDragged = false;
 });
 
-// If mouse leaves the square
+
 canvas.addEventListener("mouseleave", () => {
     isDragged = false;
 });
 
 const scratch = (x, y) => {
-    // Destination-out draws new shapes behind the existing canvas content
+
     context.globalCompositeOperation = "destination-out";
     context.beginPath();
-    // Arc makes circle - x,y,radius,start angle,end angle
+   
     context.arc(x, y, 40, 0, 2 * Math.PI);
     context.fill();
 };

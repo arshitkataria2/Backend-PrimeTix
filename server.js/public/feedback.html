@@ -25,9 +25,7 @@
 const ratingsContainer = document.querySelector(".ratings-container");
 const sendBtn = document.querySelector("#send");
 const panel = document.querySelector("#panel");
-let selectedRating = null; // No default rating selected
-
-// Handle rating selection
+let selectedRating = null; 
 ratingsContainer.addEventListener("click", (e) => {
   removeActive();
   if (e.target.parentNode.classList.contains("rating")) {
@@ -35,12 +33,10 @@ ratingsContainer.addEventListener("click", (e) => {
     selectedRating = e.target.parentNode.querySelector("small").innerText;
   }
 });
-
-// Send feedback to the server
 sendBtn.addEventListener("click", async () => {
   if (!selectedRating) {
     panel.innerHTML = `<p>Please select a rating before submitting feedback.</p>`;
-    return; // Exit if no rating is selected
+    return; 
   }
 
   try {
@@ -60,7 +56,6 @@ sendBtn.addEventListener("click", async () => {
         <p>We'll use your feedback to improve our customer support</p>
       `;
 
-      // Redirect to login page after 3 seconds
       setTimeout(() => {
         window.location.href = "/";
       }, 3000);
@@ -72,7 +67,6 @@ sendBtn.addEventListener("click", async () => {
   }
 });
 
-// Remove active class from all ratings
 function removeActive() {
   ratings.forEach((rating) => rating.classList.remove("active"));
 }

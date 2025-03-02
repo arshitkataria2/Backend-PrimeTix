@@ -55,12 +55,12 @@
 </style>
 
 <script>
-// Helper function to check if email is valid
+
 function isEmailValid(email) {
     return email.includes('@');
 }
 
-// Function to validate form fields when the "Get Coupon" button is clicked
+
 function validateForm() {
     const name = document.getElementById("name").value;
     const email = document.getElementById("email").value;
@@ -68,7 +68,7 @@ function validateForm() {
 
     let valid = true;
 
-    // Validate Name (only show error if it's empty)
+
     if (!name.trim()) {
         document.getElementById("name-error").textContent = "Name is required.";
         valid = false;
@@ -76,7 +76,6 @@ function validateForm() {
         document.getElementById("name-error").textContent = "";
     }
 
-    // Validate Email (only show error if it's invalid)
     if (!isEmailValid(email)) {
         document.getElementById("email-error").textContent = "Please enter a valid email address.";
         valid = false;
@@ -84,7 +83,6 @@ function validateForm() {
         document.getElementById("email-error").textContent = "";
     }
 
-    // Validate Terms and Conditions (only show error if unchecked)
     if (!tncChecked) {
         document.getElementById("tnc-error").textContent = "You must accept the Terms and Conditions.";
         valid = false;
@@ -95,26 +93,26 @@ function validateForm() {
     return valid;
 }
 
-// Handle Get Coupon button click
+
 document.getElementById("getCouponButton").addEventListener("click", function() {
-    // Only show errors when the button is clicked and form is invalid
+
     if (!validateForm()) {
-        // Do not submit or redirect, let the user fix the form
+ 
         console.log("Form is invalid");
     } else {
-        // Redirect to the scratchcard page after successful validation
+
         window.location.href = '/scratchcard'; 
         const name = document.getElementById("name").value;
         const email = document.getElementById("email").value;
         const mostLiked = document.getElementById("flight").value;
 
-        // Prepare the data to send
+
         const formData = new URLSearchParams();
         formData.append('name', name);
         formData.append('email', email);
         formData.append('mostLike', mostLiked);
 
-        // Send the data to the server via POST request
+      
         fetch('/coupon', {
             method: 'POST',
             body: formData

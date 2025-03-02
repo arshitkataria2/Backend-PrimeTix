@@ -1,49 +1,123 @@
 <!DOCTYPE html>
-<script src="app2.js"></script>
-<link rel="stylesheet" type="text/css" href="style2.css">  
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-
-<div class="animated-background">
-    <div class="gradient-sphere sphere-1"></div>
-    <div class="gradient-sphere sphere-2"></div>
-    <div class="gradient-sphere sphere-3"></div>
-    <div class="particles" id="particles"></div>
-</div>
-
-<div class="login-container">
-    <div class="login-header">
-        <h1>Login</h1>
-        <p>Sign in to continue your journey</p>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <script src="app2.js" defer></script>
+    <link rel="stylesheet" type="text/css" href="style2.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .message {
+            display: none;
+            padding: 10px;
+            margin-top: 20px;
+            border-radius: 5px;
+            text-align: center;
+        }
+        .message.success {
+            background-color: #4CAF50;
+            color: white;
+        }
+        .message.error {
+            background-color: #f44336;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="animated-background">
+        <div class="gradient-sphere sphere-1"></div>
+        <div class="gradient-sphere sphere-2"></div>
+        <div class="gradient-sphere sphere-3"></div>
+        <div class="particles" id="particles"></div>
     </div>
 
-    <form id="loginForm" action="http://localhost:8080" method="get" onsubmit="return handleLogin(event)">
-        <div class="form-group">
-            <input 
-                type="email" 
-                class="form-input" 
-                id="email" 
-                name="uname"
-                placeholder="Email address"
-                required
-            >
-            <i class="input-icon fas fa-envelope"></i>
-            <span class="error-message" id="emailError"></span>
+    <div class="login-container">
+        <div class="login-header">
+            <h1>Login</h1>
+            <p>Enter your credentials</p>
         </div>
 
-        <div class="form-group">
-            <input 
-                type="password" 
-                class="form-input" 
-                id="password" 
-                name="upwd"
-                placeholder="Password"
-                required
-            >
-            <i class="input-icon fas fa-lock"></i>
-            <span class="error-message" id="passwordError"></span>
-        </div>
+        <form id="loginForm" onsubmit="return handleLogin(event)">
+            <div class="form-group">
+                <input 
+                    type="email" 
+                    class="form-input" 
+                    id="loginEmail" 
+                    name="email" 
+                    placeholder="Email address" 
+                    required
+                >
+                <span class="error-message" id="loginEmailError"></span>
+            </div>
+        
+            <div class="form-group">
+                <input 
+                    type="password" 
+                    class="form-input" 
+                    id="loginPassword" 
+                    name="password" 
+                    placeholder="Password" 
+                    required
+                >
+                <span class="error-message" id="loginPasswordError"></span>
+            </div>
+        
+            <button type="submit" class="submit-button">Login</button>
+        </form>
 
-        <button type="submit" class="submit-button">Sign In</button>
-    </form>
-</div>
+
+        <div id="successMessage" class="message success"></div>
+        <div id="errorMessage" class="message error"></div>
+    </div>
+
+<script>
+  
+    function handleLogin(event) {
+        event.preventDefault();  
+    
+    
+        const email = document.getElementById("loginEmail").value;
+        const password = document.getElementById("loginPassword").value;
+    
+    
+        if (!email || !password) {
+            displayMessage("Please fill in both fields.", "error");
+            return false; 
+        }
+    
+      
+        const storedEmail = localStorage.getItem('userEmail');
+        const storedPassword = localStorage.getItem('userPassword');
+    
+
+        if (email === storedEmail && password === storedPassword) {
+           
+            setTimeout(function() {
+                window.location.href = 'http://localhost:8080/home'; 
+            }, 2000); 
+        } else {
+            displayMessage("Invalid email or password. Please try again.", "error");
+        }
+    
+        return false; 
+    }
+
+    function displayMessage(message, type) {
+        const successMessage = document.getElementById("successMessage");
+        const errorMessage = document.getElementById("errorMessage");
+
+        if (type === "success") {
+            successMessage.textContent = message;
+            successMessage.style.display = "block";
+            errorMessage.style.display = "none";
+        } else if (type === "error") {
+            errorMessage.textContent = message;
+            errorMessage.style.display = "block";
+            successMessage.style.display = "none";
+        }
+    }
+</script>
+</body>    
 </html>
