@@ -33,7 +33,38 @@ function handleSignup(event) {
     } else {
         document.getElementById('signupPasswordError').textContent = "";
     }
-
+    fetch('/signup', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ email, password })
+    })
+    .then(response => {
+        if (response.ok) {
+            displayMessage("Account created successfully! Redirecting to login...", "success");
+            setTimeout(() => {
+                window.location.href = '/login';  
+            }, 2000);
+        } else {
+            return response.text().then(text => { throw new Error(text); });
+        }
+    })
+    
+    function displayMessage(message, type) {
+        const successMessage = document.getElementById("successMessage");
+        const errorMessage = document.getElementById("errorMessage");
+    
+        if (type === "success") {
+            successMessage.textContent = message;
+            successMessage.style.display = "block";
+            errorMessage.style.display = "none";
+        } else if (type === "error") {
+            errorMessage.textContent = message;
+            errorMessage.style.display = "block";
+            successMessage.style.display = "none";
+        }
+    }
 
     localStorage.setItem('userEmail', email);
     localStorage.setItem('userPassword', password);
@@ -51,20 +82,6 @@ function handleSignup(event) {
 }
 
 
-function displayMessage(message, type) {
-    const successMessage = document.getElementById("successMessage");
-    const errorMessage = document.getElementById("errorMessage");
-
-    if (type === "success") {
-        successMessage.textContent = message;
-        successMessage.style.display = "block";
-        errorMessage.style.display = "none";
-    } else if (type === "error") {
-        errorMessage.textContent = message;
-        errorMessage.style.display = "block";
-        successMessage.style.display = "none";
-    }
-}
 
 document.getElementById('signupEmail').addEventListener('input', () => {
     const emailError = document.getElementById('signupEmailError');
