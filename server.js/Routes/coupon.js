@@ -4,7 +4,7 @@ const router = express.Router();
 const { insertData } = require('./db'); 
 
 router.get('/coupon', (req, res) => {
-    res.sendFile(path.join(__dirname, '..', 'public', 'Suggestions.html'));
+    res.sendFile(path.join(__dirname, '..', 'public', 'coupon.html'));
 });
 router.post('/coupon', (req, res) => {
     const { name, email, mostLike } = req.body;

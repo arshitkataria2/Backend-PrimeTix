@@ -34,12 +34,19 @@ function createTables() {
             timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         )`,
         application_data: `CREATE TABLE IF NOT EXISTS application_data (
-            id INT AUTO_INCREMENT PRIMARY KEY,
-            name VARCHAR(255),
-            email VARCHAR(255),
-            phone VARCHAR(255),
-            resume TEXT,
-            timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        firstname VARCHAR(255),
+        lastname VARCHAR(255),
+        email VARCHAR(255),
+        phone VARCHAR(255),
+        gender VARCHAR(255),
+        areacode VARCHAR(50),
+        position VARCHAR(255),
+        dob DATE,
+        address VARCHAR(255),
+        address2 VARCHAR(255),
+        message TEXT,
+        timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         )`,
         membership_plans: `CREATE TABLE IF NOT EXISTS membership_plans (
             id INT AUTO_INCREMENT PRIMARY KEY,
@@ -60,8 +67,6 @@ function createTables() {
             email VARCHAR(255),
             age INT,
             gender VARCHAR(50),
-            Liked VARCHAR(255),
-            Discoverd VARCHAR(255),
             timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         )`,
         genre: `CREATE TABLE IF NOT EXISTS genre (

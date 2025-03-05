@@ -9,8 +9,14 @@ router.get('/survey', (req, res) => {
 });
 router.post('/submit-survey', (req, res) => {
     const { name, email, age, gender, Liked, Discovered } = req.body;
-    console.log('Survey submitted:', { name, email, age, gender, Liked, Discovered });
-    insertData('survey', {name: req.body.name, email: req.body.email, age: req.body.age, gender: req.body.gender, Liked: req.body.Liked, discovered: req.body.Discovered});
+    console.log('Survey submitted:', { name, email, age, gender });
+    insertData('survey', {
+        name: name,
+        email: email,
+        age: age,
+        gender: gender,
+    });
+
     res.send(`
         <html>
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">

@@ -19,7 +19,7 @@ body {
     margin: 0;
 }
 
-/* mobile friendly alternative to using background-attachment: fixed */
+
 body::before {
     content: '';
     position: fixed;
@@ -39,10 +39,7 @@ h1 {
     color: white;
     width: 50%;
     margin-left: 25%;
-    /*border-radius: 20px;
-    background: #edece8;
-    box-shadow: 5px 5px 10px #d5d4d1,
-        -5px -5px 10px #ffffff;*/
+
 }
 
 p {
@@ -123,7 +120,7 @@ select:focus {
     text-align: center;
 }
 
-/* form */
+
 
 form {
     background: var(--pagebg);

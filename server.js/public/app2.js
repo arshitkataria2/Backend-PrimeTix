@@ -74,3 +74,50 @@ document.querySelectorAll('.submit-button, .social-button').forEach(button => {
         setTimeout(() => ripple.remove(), 600);
     });
 });
+document.addEventListener("DOMContentLoaded", function() {
+    const loginForm = document.getElementById("loginForm");
+
+    if (loginForm) {
+        loginForm.addEventListener("submit", handleLogin);
+    }
+});
+
+function handleLogin(event) {
+    event.preventDefault();
+
+    const email = document.getElementById("loginEmail").value;
+    const password = document.getElementById("loginPassword").value;
+
+    if (!email || !password) {
+        displayMessage("Please fill in both fields.", "error");
+        return false;
+    }
+
+    const storedEmail = localStorage.getItem("userEmail");
+    const storedPassword = localStorage.getItem("userPassword");
+
+    if (email === storedEmail && password === storedPassword) {
+        setTimeout(() => {
+            window.location.href = "http://localhost:8080/home";
+        }, 2000);
+    } else {
+        displayMessage("Invalid email or password. Please try again.", "error");
+    }
+
+    return false;
+}
+
+function displayMessage(message, type) {
+    const successMessage = document.getElementById("successMessage");
+    const errorMessage = document.getElementById("errorMessage");
+
+    if (type === "success") {
+        successMessage.textContent = message;
+        successMessage.style.display = "block";
+        errorMessage.style.display = "none";
+    } else if (type === "error") {
+        errorMessage.textContent = message;
+        errorMessage.style.display = "block";
+        successMessage.style.display = "none";
+    }
+}

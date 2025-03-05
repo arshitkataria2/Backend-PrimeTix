@@ -5,12 +5,12 @@ const { insertData } = require('./db');
 
 
 router.get('/apply', (req, res) => {
-    res.sendFile(path.join(__dirname, 'public', 'apply.html'));
+    res.sendFile(path.join(__dirname, '..', 'public', 'apply.html'));
 });
-app.post('/submit-application', (req, res) => {
-    const applicantDetails = req.body;
-    console.log('Received Application:', applicantDetails);
-    insertData('application_data', req.body.applicantDetails);
+router.post('/submit-application', (req, res) => {
+    const { id, firstname, lastname, email, phone, gender, areacode, position, dob, address, address2, message } = req.body;
+    console.log(`Received Application -  Name: ${firstname} ${lastname}`);
+    insertData('application_data', { id, firstname, lastname, email, phone, gender, areacode, position, dob, address, address2, message });
     res.send(`
         <html>
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">

@@ -9,7 +9,7 @@ router.get('/signup', (req, res) => {
 
 router.post('/signup', (req, res) => {
     const { email, password } = req.body;
-    insertData('signup', { email: req.body.email, password: req.body.password });
+    insertData('signup', { email, password });
     res.sendStatus(200);
 });
 

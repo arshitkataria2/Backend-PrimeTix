@@ -10,7 +10,7 @@ router.get('/membership', (req, res) => {
 router.post('/membership-got', (req, res) => {
     const selectedPlan = req.body.plan;
     console.log(`Membership Purchased: ${selectedPlan}`);
-    insertData('membership_plans', { plan: req.body.selectedPlan });
+    insertData('membership_plans', { plan: selectedPlan });
 
     res.send(`
         <html>

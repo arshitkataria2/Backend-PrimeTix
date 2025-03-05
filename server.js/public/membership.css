@@ -1,4 +1,4 @@
-/* Basic reset */
+
 * {
     margin: 0;
     padding: 0;
@@ -7,7 +7,7 @@
     font-family: "Open Sans", sans-serif;
 }
 
-/* Ensure the body is centered */
+
 body {
     display: grid;
     place-items: center;
@@ -15,23 +15,23 @@ body {
     background-color: #030613;
 }
 
-/* Set the form to flexbox layout */
+
 form {
-    display: flex; /* Make the form a flex container */
-    flex-wrap: wrap; /* Allow wrapping of cards */
-    justify-content: center; /* Center the items horizontally */
-    gap: 32px; /* Add gap between the cards */
-    width: 100%; /* Ensure full width of the container */
+    display: flex;
+    flex-wrap: wrap; 
+    justify-content: center; 
+    gap: 32px; 
+    width: 100%; 
     padding: 64px;
     box-sizing: border-box;
 }
 
-/* Pricing card styling */
+
 .pricing-card {
     --col: #e4e4e7;
     position: relative;
-    width: calc(33% - 32px); /* Adjust width to allow 3 cards per row */
-    min-width: 280px; /* Minimum width for responsiveness */
+    width: calc(33% - 32px); 
+    min-width: 280px; 
     padding: 32px;
     padding-bottom: 96px;
     border-radius: 4px;
@@ -40,10 +40,10 @@ form {
     box-shadow: 0 0 32px transparent;
     text-align: center;
     box-sizing: border-box;
-    margin-bottom: 32px; /* Space between rows when wrapping occurs */
+    margin-bottom: 32px; 
 }
 
-/* Different pricing card themes */
+
 .pricing-card.basic {
     --col: #0891b2;
 }
@@ -56,7 +56,6 @@ form {
     --col: #c026d3;
 }
 
-/* Hover effects */
 .pricing-card:hover {
     border-color: var(--col);
     background-color: #030613;
@@ -65,7 +64,6 @@ form {
     transition: all 0.5s ease;
 }
 
-/* Other card content styling */
 .pricing-card .heading h4 {
     padding-bottom: 12px;
     color: var(--col);

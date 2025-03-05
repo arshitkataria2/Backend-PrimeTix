@@ -49,9 +49,9 @@
             </p>
             <div id="radio-div">
                 <label>
-                    <input name="user-recommend" value="Yes" type="radio" class="input-radio" />Yes</label>
+                    <input name="Liked" value="Yes" type="radio" class="input-radio" />Yes</label>
                 <label>
-                    <input name="user-recommend" value="No" type="radio" class="input-radio" checked />No</label>
+                    <input name="Liked" value="No" type="radio" class="input-radio" checked />No</label>
             </div>
         </div>
 
@@ -59,7 +59,7 @@
             <p>
                 How did you find about us?<br>
             </p>
-            <select id="option" name="mostLike" class="form-control" required>
+            <select id="option" name="Discovered" class="form-control" required>
                 <option disabled selected value>Select from one of the options</option>
                 <option value="Friend">Friend</option>
                 <option value="Advertisement">Advertisement</option>
@@ -80,10 +80,9 @@
 </div>
 
 <script>
-    // Function to update the selected option's value to its text content
     function updateSelectedOption() {
         const selectElement = document.getElementById('option');
         const selectedOption = selectElement.options[selectElement.selectedIndex];
-        selectElement.value = selectedOption.textContent;  // Set the value to the text
+        selectElement.value = selectedOption.textContent; 
     }
 </script>
