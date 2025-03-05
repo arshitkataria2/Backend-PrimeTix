@@ -1,12 +1,28 @@
 const express = require('express');
 const path = require('path');
 const fs = require('fs');
+const cors = require('cors');
+const morgan = require('morgan');
+const helmet = require('helmet');
+const cookieParser = require('cookie-parser');
+const rateLimit = require('express-rate-limit');
 const app = express();
 const mysql = require('mysql2');
 const port = 8080;
 
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
+app.use(cors());
+app.use(morgan('dev'));
+app.use(helmet());
+app.use(cookieParser());
+app.use(
+    rateLimit({
+        windowMs: 15 * 60 * 1000,
+        max: 100,
+        message: 'Too many requests, please try again later.',
+    })
+);
 
 const db = mysql.createConnection({
     host: 'localhost',
