@@ -1,3 +1,37 @@
+function createParticles() {
+    const container = document.getElementById('particles');
+    const particleCount = 50;
+
+    for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.animationDelay = Math.random() * 8 + 's';
+        particle.style.opacity = Math.random() * 0.5 + 0.2;
+        
+        container.appendChild(particle);
+    }
+}
+document.addEventListener('mousemove', (e) => {
+    const spheres = document.querySelectorAll('.gradient-sphere');
+    const x = e.clientX / window.innerWidth;
+    const y = e.clientY / window.innerHeight;
+    
+    spheres.forEach((sphere, index) => {
+        const speed = (index + 1) * 20;
+        const xOffset = (0.5 - x) * speed;
+        const yOffset = (0.5 - y) * speed;
+        
+        sphere.style.transform = `translate(${xOffset}px, ${yOffset}px) scale(${1 + (index * 0.1)})`;
+    });
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+
+    createParticles();
+});
+
 document.addEventListener("DOMContentLoaded", function() {
     document.getElementById("signup-form").addEventListener("submit", async function(event) {
         event.preventDefault();

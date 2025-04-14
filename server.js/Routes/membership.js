@@ -4,7 +4,7 @@ const router = express.Router();
 const { insertData } = require('./db'); 
 
 router.get('/membership', (req, res) => {
-    res.sendFile(path.join(__dirname, '..', 'public', 'membership.html'));
+    res.render('membership');
 });
 
 router.post('/membership-got', (req, res) => {

@@ -1,0 +1,33 @@
+<% if (page === 'login') { %>
+    <script><%- loginScript %></script>
+<% } else if (page === 'signup') { %>
+    <script><%- signupScript %></script>
+<% } else if (page === 'booking') { %>
+    <script><%- bookingPageScript %></script>
+<% } else if (page === 'profilemaker') { %>
+    <script><%- generateProfileScript %></script>
+<% } else if (page === 'scratchcard') { %>
+    <script><%- scratchCardScript %></script>
+<% } else if (page === 'survey') { %>
+    <script><%- surveyScript %></script>
+<% } else if (page === 'genre') { %>
+    <script><%- genreScript %></script>
+<% } else if (page === 'feedback') { %>
+    <script><%- feedbackScript %></script>
+<% } else if (page === 'coupon') { %>
+    <script><%- couponScript %></script>
+<% } else if (page === 'index') { %>
+    <script><%- slideScript %></script>
+<% } else if (page === 'movie1' || page === 'movie2' || page === 'movie3' || page === 'movie4' || page === 'movie5' ) { %>
+    <script><%- slideScript %></script>
+    <script><%- tmdbScript %></script>
+<% } else if (page === 'membership') { %>
+<% } else if (page === 'contact') { %>
+<% } else if (page === 'suggestions') { %>
+<% } else if (page === 'apply') { %>
+<% } else if ((page === '404' || is404Page) && typeof ErrorPageScript !== 'undefined') { %>
+    <script><%- ErrorPageScript %></script>
+<% } %> 
+
+</body>
+</html> 

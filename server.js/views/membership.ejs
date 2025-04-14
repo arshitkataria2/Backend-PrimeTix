@@ -1,0 +1,81 @@
+<%- include('partials/header', { page: 'membership', title: 'Membership' }) %>
+<section class="pricing-plans">
+  <form action="/membership-got" method="POST">
+    <div class="pricing-card basic">
+      <div class="heading">
+        <h4>BASIC</h4>
+        <p>Cheap Plan</p>
+      </div>
+      <p class="price">
+        $2
+        <sub>/month</sub>
+      </p>
+      <ul class="features">
+        <li>
+          <i class="fa-solid fa-check"></i>
+          <strong>10% Discount</strong> on next booking
+        </li>
+        <li>
+          <i class="fa-solid fa-check"></i>
+          <strong>Exclusive Merch</strong> T-shirt Hoodies
+        </li>
+      </ul>
+      <button type="submit" name="plan" value="BASIC" class="cta-btn">SELECT</button>
+    </div>
+    <div class="pricing-card standard">
+      <div class="heading">
+        <h4>STANDARD</h4>
+        <p>Recommended Plan</p>
+      </div>
+      <p class="price">
+        $5
+        <sub>/month</sub>
+      </p>
+      <ul class="features">
+        <li>
+          <i class="fa-solid fa-check"></i>
+          <strong>25% Discount</strong> on next booking
+        </li>
+        <li>
+          <i class="fa-solid fa-check"></i>
+          <strong>Exclusive Merch</strong> T-shirt Hoodies and Mugs
+        </li>
+        <li>
+          <i class="fa-solid fa-check"></i>
+          <strong>Stream Movies </strong>on Discount!
+        </li>
+      </ul>
+      <button type="submit" name="plan" value="STANDARD" class="cta-btn">SELECT</button>
+    </div>
+    <div class="pricing-card premium">
+      <div class="heading">
+        <h4>PREMIUM</h4>
+        <p>Luxury Plan</p>
+      </div>
+      <p class="price">
+        $10
+        <sub>/month</sub>
+      </p>
+      <ul class="features">
+        <li>
+          <i class="fa-solid fa-check"></i>
+          <strong>50% Discount</strong> on next booking
+        </li>
+        <li>
+          <i class="fa-solid fa-check"></i>
+          <strong>Exclusive Merch</strong> for FREE!
+        </li>
+        <li>
+          <i class="fa-solid fa-check"></i>
+          <strong>Stream</strong> for FREE!
+        </li>
+        <li>
+          <i class="fa-solid fa-check"></i>
+          <strong>Early Notifications</strong> for upcoming events
+        </li>
+      </ul>
+      <button type="submit" name="plan" value="PREMIUM" class="cta-btn">SELECT</button>
+    </div>
+  </form>
+</section>
+<%- include('partials/footer', { page: 'membership' }) %>

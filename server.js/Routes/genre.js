@@ -4,9 +4,19 @@ const router = express.Router();
 const { insertData } = require('./db'); 
 
 
-router.get('/genre', (req, res) => {
-    res.sendFile(path.join(__dirname, '..', 'public', 'Genre.html'));
-});
+const genreScript = () => {
+    return `function updateSelectedOption() {
+        const selectElement = document.getElementById('option');
+        const selectedOption = selectElement.options[selectElement.selectedIndex];
+        selectElement.value = selectedOption.textContent;  
+    }
+
+      `;};
+
+      router.get('/genre', (req, res) => {
+        res.render('genre', { genreScript: genreScript() });
+    });
+    
 router.post('/submit-genre', (req, res) => {
     const { name, email, age, gender, mostLike } = req.body;
     console.log('Genre Selected:', { name, email, age, gender, mostLike });

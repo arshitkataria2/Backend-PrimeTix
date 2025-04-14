@@ -1,0 +1,81 @@
+<%- include('partials/header', { page: 'survey', title: 'Survey' }) %>
+<div class="container">
+    <header class="header">
+        <h1 id="title" class="text-center">Survey Form</h1>
+    </header>
+
+    <form id="survey-form" action="/submit-survey" method="POST" onsubmit="updateSelectedOption()">
+        <div class="form-group">
+            <label id="name-label" for="name">
+                <p>Name</p>
+            </label>
+            <input type="text" name="name" id="name" class="form-control" placeholder="Enter your name" required />
+        </div>
+        <div class="form-group">
+            <label id="email-label" for="email">
+                <p>Email</p>
+            </label>
+            <input type="email" name="email" id="email" class="form-control" placeholder="Enter your Email" required />
+        </div>
+
+        <div id="flex-input">
+
+            <div class="form-group" id="age">
+                <label id="number-label" for="number">
+                    <p>Age</p>
+                </label>
+                <input type="number" name="age" id="number" min="18" max="99" class="form-control" placeholder="Age" />
+            </div>
+            <div class="form-group" id="sex">
+                <label>
+                    <p>Gender</p>
+                </label>
+                <select id="dropdown" name="gender" class="form-control" required>
+                    <option disabled selected value>Select</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="PNTS">Prefer not to say</option>
+                </select>
+            </div>
+
+        </div>
+
+        <hr id="divider">
+        <h2>Questions</h2>
+        <hr id="divider">
+
+        <div class="form-group" id="JT">
+            <p id="JT">Did you like our website when you visited for the first time? <br>
+            </p>
+            <div id="radio-div">
+                <label>
+                    <input name="Liked" value="Yes" type="radio" class="input-radio" />Yes</label>
+                <label>
+                    <input name="Liked" value="No" type="radio" class="input-radio" checked />No</label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <p>
+                How did you find about us?<br>
+            </p>
+            <select id="option" name="Discovered" class="form-control" required>
+                <option disabled selected value>Select from one of the options</option>
+                <option value="Friend">Friend</option>
+                <option value="Advertisement">Advertisement</option>
+                <option value="Just landed here somehow">Just landed here somehow</option>
+                <option value="By Reviews">By Reviews</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>
+                <input name="tnc" value="tncchecked" type="checkbox" class="input-checkbox" required />
+                I have read and accept all Terms and Conditions </label>
+        </div>
+        <button type="submit" id="submit" class="submit-button">
+            Submit
+        </button>
+    </form>
+</div>
+<%- include('partials/footer', { page: 'survey' }) %>

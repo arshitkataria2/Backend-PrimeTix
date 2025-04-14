@@ -1,0 +1,12 @@
+<%- include('partials/header', { title: 'ScratchCard', page: 'scratchcard' }) %>
+
+<div id="scratch-card">
+    <div id="back">
+        <h3>&nbsp;&nbsp;GET 15%
+            OFF&nbsp;&nbsp;<i class="fa-regular fa-copy" style="color: #000000;"></i></h3>
+    </div>
+  <canvas id="scratch" class="delay-hover" width="200" height="200"></canvas>
+  <%- scratchCardImage %>
+</div>
+
+<%- include('partials/footer', { page: 'scratchcard' }) %>

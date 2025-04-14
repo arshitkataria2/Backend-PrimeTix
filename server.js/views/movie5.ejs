@@ -1,0 +1,228 @@
+<%- include('partials/header', { page: 'movie5' }) %>
+<body>
+    <div id="dropdownModal" class="dropdown-modal">
+        <div class="dropdown-modal-content">
+            <h2>Select Your City</h2>
+            <select id="citySelect" class="form-select">
+                <option value="Chandigarh">Chandigarh</option>
+                <option value="Delhi">Delhi</option>
+                <option value="Mumbai">Mumbai</option>
+                <option value="Bengaluru">Bengaluru</option>
+            </select>
+            <br><br>
+            <button class="btn btn-primary" onclick="selectCity()">Submit</button>
+        </div>
+    </div>
+        <div class="overlay"></div>
+
+        
+        <div class="content">
+
+            <nav class="navbar">
+                <img src="img/logo.png" class="brand-logo" alt="" />
+                <div class="right-container">
+                    <a class="location" onclick="toggleCityModal()">
+                        Chandigarh <ion-icon name="caret-down-sharp"></ion-icon>
+                    </a>
+                    
+                    <div class="right-container">
+                        <a href="#" class="signin" onclick="document.getElementById('id01').style.display='block'">
+                            <img src="./img/avatar.png" alt="Avatar">
+                        </a>
+                    </div>
+                </div>
+            </nav>
+                    
+
+                    <div id="id01" class="modal">
+
+                        <div class="modal-content">
+                            <div class="getstart">
+                                <h3>Get Started</h3>
+                                <span onclick="document.getElementById('id01').style.display='none'" class="close"
+                                    title="Close Modal">
+                                    <ion-icon name="close-outline"></ion-icon>
+                                </span>
+                            </div>
+
+                            <div class="container">
+                                <a href="#" class="button">
+                                    <div class="logo">
+                                        <img src="img/googlelogo.svg">
+                                    </div>
+                                    <div class="text">Continue with Google</div>
+                                </a>
+                                <a href="#" class="button">
+                                    <div class="logo">
+                                        <ion-icon name="mail-outline" style="font-size: 22px;"></ion-icon>
+                                    </div>
+                                    <div class="text">Continue with Email</div>
+                                </a>
+                                <a href="#" class="button">
+                                    <div class="logo">
+                                        <ion-icon name="logo-apple" style="font-size: 22px;"></ion-icon>
+                                    </div>
+                                    <div class="text">Continue with Apple</div>
+                                </a>
+                            </div>
+                            <h2>OR</h2>
+
+                            <div class="phone">
+                                <img alt="indian flag" src="img/indianflag.svg">
+                                <div class="code">+91</div>
+                                <input id="mobileNo" type="tel" pattern="[0-9]*"
+                                    placeholder="Continue with mobile number" class="mobileNo">
+                            </div>
+
+                            <p>I agree to the <u>Terms & Conditions</u>&<u>Privacy Policy</u></p>
+
+                        </div>
+
+                    </div>
+                   
+                    <div class="box">
+                        <div class="film">
+                            <iframe class="frame" id="movie-trailer" src="" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                            <div class="patta">
+                                <img src="" class="patta-img" alt="">
+                                <div class="patta-body">
+                                    <ion-icon name="heart-sharp"></ion-icon>
+                                    <p></p>
+                                </div>
+                            </div>
+                            <h3 id="first-movie-title"></h3>
+                            <p class="barik" id="first-movie-genre"></p>
+                            <button class="book" type="button" onclick="window.location.href='booking'"><span>Book Now</span></button>
+                        </div>
+                    </div>
+</div>
+</div>
+</body>
+            </nav>
+
+            <head>
+               
+            </head>
+            <body>
+                <h1 class="title">Now Showing 🎬</h1>
+                <div class="movies-list" id="movies-container">
+                    <div class="card-container">
+                        <a href="movie1" class="movie">
+                            <div class="card">
+                                <img src="" class="card-img" alt="">
+                                <div class="card-body">
+                                    <ion-icon name="heart-sharp"></ion-icon>
+                                    <p></p>
+                                </div>
+                            </div>
+                            <h3></h3>
+                            <p class="detail"></p>
+                        </a>
+                        <a href="movie2" class="movie">
+                            <div class="card">
+                                <img src="" class="card-img" alt="">
+                                <div class="card-body">
+                                    <ion-icon name="heart-sharp"></ion-icon>
+                                    <p></p>
+                                </div>
+                            </div>
+                            <h3></h3>
+                            <p class="detail"></p>
+                        </a>
+                        <a href="movie3" class="movie">
+                            <div class="card">
+                                <img src="" class="card-img" alt="">
+                                <div class="card-body">
+                                    <ion-icon name="heart-sharp"></ion-icon>
+                                    <p></p> 
+                                </div>
+                            </div>
+                            <h3></h3>
+                            <p class="detail"></p>
+                        </a>
+                        <a href="movie4" class="movie">
+                            <div class="card">
+                                <img src="" class="card-img" alt="">
+                                <div class="card-body">
+                                    <ion-icon name="heart-sharp"></ion-icon>
+                                    <p></p>
+                                </div>
+                            </div>
+                            <h3></h3>
+                            <p class="detail"></p>
+                        </a>
+                        <a href="movie5" class="movie">
+                            <div class="card">
+                                <img src="" class="card-img" alt="">
+                                <div class="card-body">
+                                    <ion-icon name="heart-sharp"></ion-icon>
+                                    <p></p>
+                                </div>
+                            </div>
+                            <h3></h3>
+                            <p class="detail"></p>
+                        </a>
+                    </div>
+                </div>
+                
+            </body>
+
+            <h1 class="title-enter">The Best of Entertainment</h1>
+            <div class="enter-list">
+                <div class="enter-container">
+
+                    <div class="card">
+                        <%- view1Image %>
+                    </div>
+
+                    <div class="card">
+                        <%- view2Image %>
+                    </div>
+
+                    <div class="card">
+                        <%- view3Image %>
+                    </div>
+
+                    <div class="card">
+                        <%- view4Image %>
+                    </div>
+
+                    <div class="card">
+                        <%- view5Image %>
+                    </div>
+
+                    <div class="card">
+                        <%- view6Image %>
+                    </div>
+
+                    <div class="card">
+                        <%- view7Image %>
+                    </div>
+
+                    <div class="card">
+                        <%- view8Image %>
+                    </div>
+
+                    <div class="card">
+                        <%- view9Image %>
+                    </div>
+
+                    <div class="card">
+                        <%- view10Image %>
+                    </div>
+
+                    <div class="card">
+                        <%- view11Image %>
+                    </div>
+
+                    <div class="card">
+                        <%- view12Image %>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</body>
+<%- include('partials/footer', { page: 'movie5' }) %>

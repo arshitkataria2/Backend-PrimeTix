@@ -5,8 +5,9 @@ const { insertData } = require('./db');
 
 
 router.get('/apply', (req, res) => {
-    res.sendFile(path.join(__dirname, '..', 'public', 'apply.html'));
+    res.render('apply');
 });
+
 router.post('/submit-application', (req, res) => {
     const { id, firstname, lastname, email, phone, gender, areacode, position, dob, address, address2, message } = req.body;
     console.log(`Received Application -  Name: ${firstname} ${lastname}`);

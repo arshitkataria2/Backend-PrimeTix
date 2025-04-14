@@ -2,11 +2,18 @@ const express = require('express');
 const path = require('path');
 const router = express.Router();
 const { insertData } = require('./db'); 
-
+const surveyScript = () => {
+    return `
+       function updateSelectedOption() {
+        const selectElement = document.getElementById('option');
+        const selectedOption = selectElement.options[selectElement.selectedIndex];
+        selectElement.value = selectedOption.textContent; 
+    }
+    `;};
 router.get('/survey', (req, res) => {
-    res.sendFile(path.join(__dirname, '..', 'public', 'survey.html'));
-
+    res.render('survey', { surveyScript: surveyScript() });
 });
+
 router.post('/submit-survey', (req, res) => {
     const { name, email, age, gender, Liked, Discovered } = req.body;
     console.log('Survey submitted:', { name, email, age, gender });

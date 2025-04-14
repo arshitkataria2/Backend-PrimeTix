@@ -4,8 +4,9 @@ const router = express.Router();
 const { insertData } = require('./db'); 
 
 router.get('/suggestions', (req, res) => {
-    res.sendFile(path.join(__dirname, '..', 'public', 'Suggestions.html'));
+    res.render('Suggestions');
 });
+
 
 router.post('/suggestions', (req, res) => {
     const { name, email, age, suggestions } = req.body;

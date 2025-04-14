@@ -3,8 +3,7 @@ const path = require('path');
 const router = express.Router();
 
 router.get('/contact', (req, res) => {
-    res.sendFile(path.join(__dirname, '..', 'public', 'contact.html'));
-
+    res.render('contact', { page: 'contact' });
 });
 
 module.exports = router;
